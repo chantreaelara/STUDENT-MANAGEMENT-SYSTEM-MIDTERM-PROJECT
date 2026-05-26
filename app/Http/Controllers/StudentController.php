@@ -7,21 +7,48 @@ use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-   public function index(Request $request)
-{
-    $search = $request->input('search');
+    public function index(Request $request)
+    {
+        $search = $request->input('search');
 
-    $students = Student::latest()
-        ->when($search, function ($query, $search) {
-            $query->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
-        })
-        ->get();
+        $students = Student::latest()
+            ->when($search, function ($query, $search) {
+                $query->where('name', 'like', "%{$search}%")
+                      ->orWhere('email', 'like', "%{$search}%");
+            })
+            ->get();
 
-    $totalStudents = Student::count();
+        $totalStudents = Student::count();
 
-    return view('students.index', compact('students', 'totalStudents'));
-}
+        $monthlyCount  = Student::whereMonth('created_at', now()->month)
+                                ->whereYear('created_at', now()->year)
+                                ->count();
+
+        $latestStudent = Student::latest()->first()?->name ?? '—';
+
+        return view('students.index', compact(
+            'students',
+            'totalStudents',
+            'monthlyCount',
+            'latestStudent'
+        ));
+    }
+    // STUDENTS LIST 
+    public function students(Request $request)
+    {
+        $search = $request->input('search');
+
+        $students = Student::latest()
+            ->when($search, function ($query, $search) {
+                $query->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            })
+            ->get();
+
+        $totalStudents = Student::count();
+
+        return view('students.list', compact('students', 'totalStudents'));
+    }
 
     public function create()
     {

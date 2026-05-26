@@ -1,20 +1,26 @@
 @extends('layouts.app')
 
+{{-- Page title --}}
+@section('page-title', 'Add New Student')
+@section('page-sub', 'Fill in the details to register a new student')
+
 @section('content')
 
 <div class="row justify-content-center">
     <div class="col-md-6">
 
+        {{-- Breadcrumb --}}
         <div class="d-flex align-items-center gap-2 mb-4">
-            <a href="{{ route('students.index') }}" style="color:#7a8a78;font-size:13px;text-decoration:none">
-                <i class="bi bi-chevron-left"></i> Students
+            <a href="{{ route('students.index') }}" style="color:#8a8070;font-size:13px;text-decoration:none">
+                <i class="bi bi-chevron-left"></i> Dashboard
             </a>
             <span style="color:#c8c0b0">/</span>
-            <span style="font-size:13px;color:#1e3d2f;font-weight:600">Add New Student</span>
+            <span style="font-size:13px;color:#1a3628;font-weight:600">Add New Student</span>
         </div>
 
         <div class="card">
 
+            {{-- Card header --}}
             <div class="card-header-custom">
                 <span class="title">
                     <i class="bi bi-person-plus-fill me-2" style="color:#3a8a5a"></i>Add New Student
@@ -22,9 +28,12 @@
             </div>
 
             <div class="card-body p-4">
+
+                {{-- Create form --}}
                 <form action="{{ route('students.store') }}" method="POST">
                     @csrf
 
+                    {{-- Name field --}}
                     <div class="mb-3">
                         <label for="name" class="form-label">Full Name</label>
                         <input type="text"
@@ -38,6 +47,7 @@
                         @enderror
                     </div>
 
+                    {{-- Email field --}}
                     <div class="mb-3">
                         <label for="email" class="form-label">Email Address</label>
                         <input type="email"
@@ -51,6 +61,7 @@
                         @enderror
                     </div>
 
+                    {{-- Age field --}}
                     <div class="mb-4">
                         <label for="age" class="form-label">Age</label>
                         <input type="number"
@@ -65,12 +76,15 @@
                         @enderror
                     </div>
 
+                    {{-- Form actions --}}
                     <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-sms-primary">
-                            <i class="bi bi-save me-1"></i> Save Student
+                        {{-- Save --}}
+                        <button type="submit" class="btn-sms-primary">
+                            <i class="bi bi-save"></i> Save Student
                         </button>
-                        <a href="{{ route('students.index') }}" class="btn btn-sms-outline">
-                            <i class="bi bi-arrow-left me-1"></i> Cancel
+                        {{-- Cancel --}}
+                        <a href="{{ route('students.index') }}" class="btn-sms-outline">
+                            <i class="bi bi-arrow-left"></i> Cancel
                         </a>
                     </div>
 

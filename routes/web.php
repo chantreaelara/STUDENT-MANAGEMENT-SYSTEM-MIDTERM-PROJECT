@@ -8,4 +8,6 @@ Route::get('/', function () {
 });
 
 
+Route::get('/students/list', [StudentController::class, 'students'])->name('students.list');
+
 Route::resource('students', StudentController::class);
