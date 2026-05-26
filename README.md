@@ -15,7 +15,7 @@ A simple Laravel-based Student Management System with full CRUD operations.
 
 ### Step 1 — Clone the Repository
 ```bash
-git clone https://github.com/chantreaelara/simple_student_management.git
+git clone https://github.com/chantreaelara/STUDENT-MANAGEMENT-SYSTEM-MIDTERM-PROJECT
 cd simple_student_management
 ```
 
